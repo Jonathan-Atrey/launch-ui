@@ -54,7 +54,7 @@ export function PricingColumn({
 }: PricingColumnProps) {
   return (
     <div
-      className={cn(pricingColumnVariants({ variant, className }))}
+      className={cn(pricingColumnVariants({ variant, className }), "h-full")}
       {...props}
     >
       <hr
@@ -63,7 +63,7 @@ export function PricingColumn({
           variant === "glow-brand" && "via-brand",
         )}
       />
-      <div className="flex flex-col gap-7">
+      <div className="flex flex-col gap-7 flex-1">
         <div className="flex flex-col gap-2">
           <h2 className="flex items-center gap-2 font-bold">
             {icon && (
@@ -77,21 +77,22 @@ export function PricingColumn({
             {description}
           </p>
         </div>
-        <div className="flex items-center gap-3 lg:flex-col lg:items-start xl:flex-row xl:items-center">
-          <div className="flex items-baseline gap-1">
-            <span className="text-muted-foreground text-2xl font-bold">$</span>
-            <span className="text-6xl font-bold">{price}</span>
-          </div>
-          <div className="flex min-h-[40px] flex-col">
-            {price > 0 && (
-              <>
-                <span className="text-sm">one-time payment</span>
-                <span className="text-muted-foreground text-sm">
-                  plus local taxes
-                </span>
-              </>
-            )}
-          </div>
+        <div className="flex items-center gap-3 lg:flex-col lg:items-start xl:flex-row xl:items-center min-h-[120px]">
+          {price > 0 ? (
+            <>
+              <div className="flex items-baseline gap-1">
+                <span className="text-muted-foreground text-2xl font-bold">£</span>
+                <span className="text-6xl font-bold">{price}</span>
+              </div>
+              <div className="flex min-h-[40px] flex-col">
+                <span className="text-sm">per month</span>
+              </div>
+            </>
+          ) : (
+            <div className="flex items-baseline gap-1">
+              <span className="text-4xl font-bold">Coming Soon</span>
+            </div>
+          )}
         </div>
         <Button variant={cta.variant} size="lg" asChild>
           <Link href={cta.href}>{cta.label}</Link>

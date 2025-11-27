@@ -22,27 +22,83 @@ interface HeroButtonProps {
 }
 
 interface HeroProps {
-  title?: string;
+  title?: string | ReactNode;
   description?: string;
   mockup?: ReactNode | false;
   badge?: ReactNode | false;
   buttons?: HeroButtonProps[] | false;
+  customButtons?: ReactNode;
   className?: string;
+  showMockupFrame?: boolean;
+}
+
+function LayeredMockup() {
+  return (
+    <div className="w-full">
+      <div className="relative mx-auto hidden w-full max-w-6xl justify-center md:flex">
+        <div className="pointer-events-none relative h-[520px] w-full">
+          <div
+            className="absolute bottom-0 left-0 w-[78%] -rotate-[8deg] transform-gpu"
+            style={{ filter: "drop-shadow(0 40px 120px rgba(0,0,0,0.35))" }}
+          >
+            <Screenshot
+              srcLight="/dashboard-light-bg.png"
+              srcDark="/dashboard-dark-bg.png"
+              alt="VCPulse Dashboard"
+              width={1248}
+              height={765}
+              className="w-full rounded-3xl border border-white/5"
+            />
+          </div>
+
+          <div
+            className="absolute bottom-6 left-[12%] w-[78%] -rotate-[3deg] transform-gpu"
+            style={{ filter: "drop-shadow(0 45px 120px rgba(0,0,0,0.45))" }}
+          >
+            <Screenshot
+              srcLight="/dashboard-light-bg.png"
+              srcDark="/dashboard-dark-bg.png"
+              alt="VCPulse Dashboard"
+              width={1248}
+              height={765}
+              className="w-full rounded-3xl border border-white/5"
+            />
+          </div>
+
+          <div
+            className="absolute bottom-12 left-[24%] w-[78%] -rotate-[0.5deg] transform-gpu"
+            style={{ filter: "drop-shadow(0 60px 140px rgba(0,0,0,0.6))" }}
+          >
+            <Screenshot
+              srcLight="/whitefinal3.png"
+              srcDark="/blackfinal3.png"
+              alt="VCPulse Dashboard"
+              width={1248}
+              height={765}
+              className="w-full rounded-3xl border border-white/5"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div className="md:hidden">
+        <Screenshot
+          srcLight="/whitefinal3.png"
+          srcDark="/blackfinal3.png"
+          alt="VCPulse Dashboard"
+          width={1248}
+          height={765}
+          className="w-full rounded-2xl border border-white/5 shadow-[0_25px_80px_-30px_rgba(0,0,0,0.7)]"
+        />
+      </div>
+    </div>
+  );
 }
 
 export default function Hero({
   title = "Give your big idea the design it deserves",
   description = "Professionally designed blocks and templates built with React, Shadcn/ui and Tailwind that will help your product stand out.",
-  mockup = (
-    <Screenshot
-      srcLight="/dashboard-light.png"
-      srcDark="/dashboard-dark.png"
-      alt="Launch UI app screenshot"
-      width={1248}
-      height={765}
-      className="w-full"
-    />
-  ),
+  mockup = <LayeredMockup />,
   badge = (
     <Badge variant="outline" className="animate-appear">
       <span className="text-muted-foreground">
@@ -67,7 +123,9 @@ export default function Hero({
       icon: <Github className="mr-2 size-4" />,
     },
   ],
+  customButtons,
   className,
+  showMockupFrame = false,
 }: HeroProps) {
   return (
     <Section
@@ -85,8 +143,12 @@ export default function Hero({
           <p className="text-md animate-appear text-muted-foreground relative z-10 max-w-[740px] font-medium text-balance opacity-0 delay-100 sm:text-xl">
             {description}
           </p>
-          {buttons !== false && buttons.length > 0 && (
-            <div className="animate-appear relative z-10 flex justify-center gap-4 opacity-0 delay-300">
+          {customButtons ? (
+            <div className="animate-appear relative z-50 flex justify-center gap-4 opacity-0 delay-300">
+              {customButtons}
+            </div>
+          ) : buttons !== false && buttons.length > 0 && (
+            <div className="animate-appear relative z-50 flex justify-center gap-4 opacity-0 delay-300">
               {buttons.map((button, index) => (
                 <Button
                   key={index}
@@ -105,21 +167,35 @@ export default function Hero({
           )}
           {mockup !== false && (
             <div className="relative w-full pt-12">
-              <MockupFrame
-                className="animate-appear opacity-0 delay-700"
-                size="small"
-              >
-                <Mockup
-                  type="responsive"
-                  className="bg-background/90 w-full rounded-xl border-0"
-                >
-                  {mockup}
-                </Mockup>
-              </MockupFrame>
-              <Glow
-                variant="top"
-                className="animate-appear-zoom opacity-0 delay-1000"
-              />
+              {showMockupFrame ? (
+                <div className="relative">
+                  <Glow
+                    variant="top"
+                    className="animate-appear-zoom opacity-0 delay-1000 -z-10"
+                  />
+                  <MockupFrame
+                    className="animate-appear relative z-10 opacity-0 delay-700"
+                    size="small"
+                  >
+                    <Mockup
+                      type="responsive"
+                      className="bg-background/90 w-full rounded-xl border-0"
+                    >
+                      {mockup}
+                    </Mockup>
+                  </MockupFrame>
+                </div>
+              ) : (
+                <div className="relative">
+                  <Glow
+                    variant="top"
+                    className="animate-appear-zoom opacity-0 delay-1000 -z-10"
+                  />
+                  <div className="animate-appear relative z-10 opacity-0 delay-700">
+                    {mockup}
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </div>

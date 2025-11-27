@@ -17,8 +17,9 @@ interface CTAButtonProps {
 }
 
 interface CTAProps {
-  title?: string;
+  title?: string | ReactNode;
   buttons?: CTAButtonProps[] | false;
+  customButtons?: ReactNode;
   className?: string;
 }
 
@@ -31,6 +32,7 @@ export default function CTA({
       variant: "default",
     },
   ],
+  customButtons,
   className,
 }: CTAProps) {
   return (
@@ -39,7 +41,11 @@ export default function CTA({
         <h2 className="max-w-[640px] text-3xl leading-tight font-semibold sm:text-5xl sm:leading-tight">
           {title}
         </h2>
-        {buttons !== false && buttons.length > 0 && (
+        {customButtons ? (
+          <div className="flex justify-center gap-4">
+            {customButtons}
+          </div>
+        ) : buttons !== false && buttons.length > 0 && (
           <div className="flex justify-center gap-4">
             {buttons.map((button, index) => (
               <Button

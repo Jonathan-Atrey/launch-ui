@@ -20,7 +20,7 @@ interface ItemProps {
 }
 
 interface ItemsProps {
-  title?: string;
+  title?: string | ReactNode;
   items?: ItemProps[] | false;
   className?: string;
 }

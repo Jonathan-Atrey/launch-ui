@@ -1,19 +1,18 @@
 export const siteConfig = {
-  name: "Launch UI",
-  url: "https://launchuicomponents.com",
-  getStartedUrl:
-    "https://launchuicomponents.com/docs/getting-started/introduction",
-  ogImage: "https://launchuicomponents.com/og.jpg",
+  name: "VCPulse",
+  url: "https://vcpulse.io",
+  getStartedUrl: "https://app.vcpulse.io/",
+  ogImage: "https://vcpulse.io/og.jpg",
   description:
-    "Landing page components built with React, Shadcn/ui and Tailwind that will make your website feel premium.",
+    "The AI Intelligence Layer for Private Markets. Turning portfolio data into your competitive edge",
   links: {
-    twitter: "https://twitter.com/mikolajdobrucki",
-    github: "https://github.com/launch-ui/launch-ui",
-    email: "mailto:contact@mikolajdobrucki.com",
+    twitter: "https://twitter.com/vcpulse",
+    github: "https://github.com/vcpulse",
+    email: "mailto:contact@vcpulse.io",
   },
   pricing: {
-    pro: "https://launchui.lemonsqueezy.com/buy/b4798c68-c858-4c34-860b-069b5a0d6c4e",
-    team: "https://launchui.lemonsqueezy.com/buy/130d8cfe-e123-464b-9f67-c74c5fedfb45",
+    pro: "#",
+    team: "#",
   },
   stats: {
     figma: 6124,

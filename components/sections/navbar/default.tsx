@@ -37,6 +37,7 @@ interface NavbarProps {
   actions?: NavbarActionProps[];
   showNavigation?: boolean;
   customNavigation?: ReactNode;
+  customActions?: ReactNode;
   className?: string;
 }
 
@@ -60,6 +61,7 @@ export default function Navbar({
   ],
   showNavigation = true,
   customNavigation,
+  customActions,
   className,
 }: NavbarProps) {
   return (
@@ -78,7 +80,7 @@ export default function Navbar({
             {showNavigation && (customNavigation || <Navigation />)}
           </NavbarLeft>
           <NavbarRight>
-            {actions.map((action, index) =>
+            {customActions || actions.map((action, index) =>
               action.isButton ? (
                 <Button
                   key={index}

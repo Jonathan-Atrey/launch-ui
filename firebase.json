@@ -1,0 +1,21 @@
+{
+  "hosting": {
+    "site": "home-vcpulse",
+    "public": "out",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "/beta-toc",
+        "destination": "/beta-toc.html"
+      },
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}
